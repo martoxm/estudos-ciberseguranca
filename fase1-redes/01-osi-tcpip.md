@@ -37,3 +37,10 @@ Por quais camadas passa uma requisição `GET /api/...` do navegador até a API?
 ## O que ainda me confunde
 
 -
+
+## Perguntas de revisão
+
+<details>
+<summary>1. </summary>
+
+</details>
