@@ -1,0 +1,23 @@
+# Segredos e configurações locais: nunca vão para o GitHub
+.env
+*.env
+appsettings.*.local.json
+*.pfx
+*.key
+secrets.*
+
+# Capturas brutas do Wireshark (podem conter tokens/cookies). Suba só prints revisados.
+*.pcap
+*.pcapng
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Sistema / editores
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
