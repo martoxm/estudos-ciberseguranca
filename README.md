@@ -12,11 +12,13 @@ Aqui ficam anotações, writeups, scripts e mini-projetos de cada etapa.
 | 3 · DevSecOps | 41–54 | SAST, SCA, segredos, Docker, DAST e pipeline no GitHub Actions |
 | 4 · Aprofundamento | 55–70 | Security+, CTFs e ferramenta própria |
 
-## Progresso da Fase 1
+## Índice e progresso da Fase 1
 
-| Semana | Tema | Status | Onde |
-|--------|------|--------|------|
-| 1 | Modelo OSI e TCP/IP | 🟨 em andamento | [fase1-redes](fase1-redes/) |
+Não lembra de um termo? Veja o [glossário](glossario.md). Para buscar uma palavra em tudo, aperte `/` aqui no GitHub (ou `t` para achar um arquivo).
+
+| Semana | Tema | Status | Anotações |
+|--------|------|--------|-----------|
+| 1 | Modelo OSI e TCP/IP | 🟨 em andamento | [01-osi-tcpip](fase1-redes/01-osi-tcpip.md) |
 | 2 | Desempenho, equipamentos e segurança de redes | ⬜ | |
 | 3 | IP, sub-redes, portas, DNS, DHCP e HTTP | ⬜ | |
 | 4 | TCP/UDP, TLS e Wireshark | ⬜ | |
@@ -35,6 +37,9 @@ Wireshark · VirtualBox + Kali Linux · OverTheWire · TryHackMe · Burp Suite �
 ```
 fase1-redes/   anotações de redes (OSI, TCP/IP, sub-redes, Wireshark)
 scripts/       scripts úteis em Bash
+glossario.md   termos em ordem alfabética, com link para a semana
 ```
+
+Cada semana termina com perguntas de revisão. Antes de começar a semana seguinte, respondo de cabeça as da anterior.
 
 > Tudo aqui é para estudo. Testes e varreduras só em máquinas minhas ou com autorização.
