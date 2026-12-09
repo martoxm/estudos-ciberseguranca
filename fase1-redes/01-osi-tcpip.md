@@ -2,7 +2,7 @@
 
 > Rascunho da semana 1. Preencher com as minhas palavras conforme vou estudando cada dia.
 
-## Dia 1 · O que é uma rede
+## 1 · O que é uma rede
 
 - LAN é a rede local, da minha casa ou do escritório. É um dos tamanhos: PAN, LAN, MAN, WAN.
 - WAN é rede de longa distância. A internet é a maior WAN.
