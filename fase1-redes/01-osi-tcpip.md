@@ -25,6 +25,18 @@ Eu achava que o firewall protegia "tudo". Na verdade ele deixa passar a porta 44
 
 Segurança: proteger a camada 7 é trabalho da minha aplicação (validação, autenticação) e do WAF, não do firewall de rede.
 
+## 3 · Camadas 4 a 1, encapsulamento e ARP
+
+- O MAC identifica a placa de rede dentro da rede local. Ele é tipo o RG do equipamento: vem gravado e não muda.
+- O IP é o endereço lógico, tipo o endereço de casa. É ele que leva o pacote de ponta a ponta.
+- Encapsulamento é cada camada pegar o que veio da camada de cima e colocar o seu cabeçalho em volta (dados → segmento → pacote → quadro → bits). No destino cada camada tira o seu.
+- O ARP descobre o MAC a partir do IP dentro da rede local ("quem tem o IP 192.168.0.1?").
+- Em cada salto (roteador) o quadro é refeito: o MAC de origem e de destino no cabeçalho trocam, o IP continua o mesmo.
+
+Eu achava que o MAC do equipamento mudava a cada salto. Na verdade o MAC da placa não muda: o que muda é o cabeçalho do quadro, que passa a ter o MAC do próximo salto. E encapsular não é esconder, é embrulhar com mais um cabeçalho.
+
+Segurança: o ARP não tem autenticação, então qualquer um na mesma rede pode responder "sou eu" (ARP spoofing) e ficar no meio do caminho. Por isso HTTPS até na rede interna.
+
 ## As 7 camadas do OSI
 
 | # | Camada | O que faz | Protocolo/exemplo |
