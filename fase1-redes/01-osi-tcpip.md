@@ -37,6 +37,17 @@ Eu achava que o MAC do equipamento mudava a cada salto. Na verdade o MAC da plac
 
 Segurança: o ARP não tem autenticação, então qualquer um na mesma rede pode responder "sou eu" (ARP spoofing) e ficar no meio do caminho. Por isso HTTPS até na rede interna.
 
+## 4 · Cliente-servidor, P2P, camadas e cluster
+
+- Cliente-servidor: o cliente pede e o servidor responde. No meu caso o React é o cliente e a API .NET é o servidor.
+- P2P: cada nó é cliente e servidor ao mesmo tempo, não tem um servidor central (ex.: torrent).
+- Arquitetura em 3 camadas: apresentação (o front), regra de negócio (a API) e dados (o banco). Cada uma só conversa com a vizinha.
+- Cluster: vários servidores trabalhando juntos como se fossem um só, pra aguentar carga e continuar no ar se um cair.
+
+Eu achava que essas "camadas" eram as mesmas do OSI. Na verdade são camadas da aplicação, outra divisão: as 3 rodam em cima da camada 7.
+
+Segurança: a API fica exposta pra qualquer um, não só pro meu front. Validação no React é só conforto pro usuário; quem barra de verdade é a API (autenticação, autorização e validação) e o banco nunca fica aberto direto.
+
 ## As 7 camadas do OSI
 
 | # | Camada | O que faz | Protocolo/exemplo |
