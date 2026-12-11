@@ -18,7 +18,7 @@ Não lembra de um termo? Veja o [glossário](glossario.md). Para buscar uma pala
 
 | Semana | Tema | Status | Anotações |
 |--------|------|--------|-----------|
-| 1 | Modelo OSI e TCP/IP | 🟨 em andamento | [01-osi-tcpip](fase1-redes/01-osi-tcpip.md) |
+| 1 | Modelo OSI e TCP/IP | ✅ | [01-osi-tcpip](fase1-redes/01-osi-tcpip.md) |
 | 2 | Desempenho, equipamentos e segurança de redes | ⬜ | |
 | 3 | IP, sub-redes, portas, DNS, DHCP e HTTP | ⬜ | |
 | 4 | TCP/UDP, TLS e Wireshark | ⬜ | |

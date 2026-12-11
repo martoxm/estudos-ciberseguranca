@@ -1,6 +1,6 @@
 # Modelo OSI × TCP/IP
 
-> Rascunho da semana 1. Preencher com as minhas palavras conforme vou estudando cada dia.
+> Semana 1 de redes. Anotações por dia e fechamento no fim.
 
 ## 1 · O que é uma rede
 
@@ -58,45 +58,84 @@ Pegadinha: a VPN cifra só até o servidor da VPN, não até o site, e não me d
 
 Segurança: resposta com dado do usuário sem `Cache-Control: no-store` pode ficar no cache e ir pra outra pessoa. E atrás do proxy reverso o `X-Forwarded-For` pode ser forjado, então no ASP.NET só confiar nos proxies conhecidos.
 
-## As 7 camadas do OSI
+## Fechamento da semana
 
-| # | Camada | O que faz | Protocolo/exemplo |
-|---|--------|-----------|-------------------|
-| 7 | Aplicação | | |
-| 6 | Apresentação | | |
-| 5 | Sessão | | |
-| 4 | Transporte | | |
-| 3 | Rede | | |
-| 2 | Link de dados | | |
-| 1 | Física | | |
+### OSI × TCP/IP
 
-## As camadas do TCP/IP e a equivalência com o OSI
+| # | Camada OSI | O que faz | Exemplo | TCP/IP | PDU |
+|---|------------|-----------|---------|--------|-----|
+| 7 | Aplicação | O que o programa usa pra conversar | **HTTP**, DNS | Aplicação | dados |
+| 6 | Apresentação | Formato e criptografia | TLS, JSON | Aplicação | dados |
+| 5 | Sessão | Abre e mantém a conversa | sessão TLS | Aplicação | dados |
+| 4 | Transporte | Porta, entrega fim a fim | **TCP**, UDP | Transporte | segmento |
+| 3 | Rede | Endereço lógico e rota | **IP** | Internet | pacote |
+| 2 | Enlace | Entrega no mesmo link, por MAC | **Ethernet**, Wi-Fi, ARP | Acesso à rede | quadro |
+| 1 | Física | Sinal no cabo ou no ar | cabo, rádio | Acesso à rede | bits |
 
-| TCP/IP | Camadas OSI equivalentes |
-|--------|--------------------------|
-| | |
+PDU é o nome do "pacote" em cada camada. SAP é o ponto onde uma camada entrega pra de cima (na camada 4, a porta).
 
-## PDU e SAP
+### MAC × IP
 
--
+| | MAC | IP |
+|---|-----|----|
+| Camada | 2 | 3 |
+| Muda? | Fixo na placa | Depende da rede |
+| Alcance | Só a rede local | Ponta a ponta |
+| No caminho | Cabeçalho do quadro troca a cada salto | Continua o mesmo |
 
-## Endereçamento físico (MAC) × lógico (IP)
+### Na prática: meu React chamando a minha API .NET
 
--
+`fetch("https://api.minhaapp.com/api/pedidos")`
 
-## Na prática: meu React chamando a minha API .NET
+1. **7** · O navegador monta o `GET /api/pedidos` com headers e o token.
+2. **7** · O DNS traduz `api.minhaapp.com` pro IP.
+3. **6/5** · O TLS negocia a chave e cifra tudo (HTTPS).
+4. **4** · O TCP abre conexão com a porta 443 (handshake) e quebra em segmentos.
+5. **3** · Cada segmento vira pacote com IP de origem e destino.
+6. **2** · O ARP acha o MAC do roteador e o pacote vira quadro Ethernet/Wi-Fi.
+7. **1** · Vira sinal. A cada roteador o quadro é refeito, o IP fica.
+8. No servidor sobe ao contrário: proxy reverso/WAF, Kestrel, controller, resposta.
 
-Por quais camadas passa uma requisição `GET /api/...` do navegador até a API?
+### Ligação com React/.NET
 
-1.
+- Firewall fica nas camadas 3 e 4. O ataque no corpo do HTTP é camada 7: quem barra é a minha API e o WAF.
+- Validação no React é só UX. Autenticação, autorização e validação ficam na API.
+- Atrás do proxy reverso, `X-Forwarded-For` só vale vindo de proxy conhecido.
+- Resposta com dado do usuário leva `Cache-Control: no-store`.
 
-## O que ainda me confunde
+### Dúvidas que sobraram
 
--
+- Onde exatamente o TLS fica: camada 6, 5 ou entre a 4 e a 7? Cada fonte diz uma coisa.
+- Como o ARP spoofing funciona na prática (ver no Wireshark na semana 4).
 
-## Perguntas de revisão
+### Perguntas de revisão
 
 <details>
-<summary>1. </summary>
+<summary>1. Por que o firewall de rede não barra um SQL injection?</summary>
 
+Porque ele olha IP e porta (camadas 3 e 4). O SQL injection vai dentro do HTTP, na camada 7, pela porta 443 liberada. Quem barra é a validação da API e o WAF.
+</details>
+
+<details>
+<summary>2. Num pacote indo do meu PC até a API, o que muda a cada roteador: o IP ou o MAC?</summary>
+
+O MAC do cabeçalho do quadro (origem e destino do próximo salto). O IP de origem e destino continua o mesmo. O MAC da placa nunca muda.
+</details>
+
+<details>
+<summary>3. Quais camadas do OSI viram a camada Aplicação do TCP/IP? E a Acesso à rede?</summary>
+
+Aplicação = 5, 6 e 7. Acesso à rede = 1 e 2.
+</details>
+
+<details>
+<summary>4. Qual a diferença entre proxy direto e reverso?</summary>
+
+O direto fica do lado do cliente (usuários saem por ele). O reverso fica na frente dos servidores e faz TLS, balanceamento, cache e WAF.
+</details>
+
+<details>
+<summary>5. O que a VPN protege e o que não protege?</summary>
+
+Cifra o caminho até o servidor da VPN e me coloca dentro de outra rede. Não cifra do servidor da VPN até o site, e não dá anonimato: o provedor da VPN vê tudo.
 </details>

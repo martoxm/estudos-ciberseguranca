@@ -15,6 +15,7 @@ Termos que fui aprendendo, em ordem alfabética. Uma linha cada, com o link da s
 | LAN | Rede local, como a de uma casa ou escritório | [S1](fase1-redes/01-osi-tcpip.md) |
 | MAC | Endereço físico da placa de rede, fixo; usado só dentro da rede local | [S1](fase1-redes/01-osi-tcpip.md) |
 | P2P | Rede em que cada nó é cliente e servidor ao mesmo tempo | [S1](fase1-redes/01-osi-tcpip.md) |
+| PDU | Nome da unidade de dados em cada camada: dados, segmento, pacote, quadro, bits | [S1](fase1-redes/01-osi-tcpip.md) |
 | Proxy direto | Fica do lado do cliente; os usuários saem pra internet por ele | [S1](fase1-redes/01-osi-tcpip.md) |
 | Proxy reverso | Fica na frente dos servidores; faz TLS, balanceamento, cache e WAF | [S1](fase1-redes/01-osi-tcpip.md) |
 | TTL | Por quanto tempo uma cópia em cache (ou registro DNS) vale | [S1](fase1-redes/01-osi-tcpip.md) |
