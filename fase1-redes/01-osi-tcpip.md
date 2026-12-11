@@ -48,6 +48,16 @@ Eu achava que essas "camadas" eram as mesmas do OSI. Na verdade são camadas da 
 
 Segurança: a API fica exposta pra qualquer um, não só pro meu front. Validação no React é só conforto pro usuário; quem barra de verdade é a API (autenticação, autorização e validação) e o banco nunca fica aberto direto.
 
+## 5 · Cache, proxy e VPN
+
+- Cache é guardar uma cópia perto de quem usa. Hit é quando acha, miss quando busca na origem, e o TTL diz por quanto tempo a cópia vale.
+- Proxy direto fica do lado do cliente (a empresa sai pra internet por ele). Proxy reverso fica na frente dos servidores: TLS, balanceamento, cache e WAF (Nginx, Application Gateway, Cloudflare).
+- VPN é um túnel criptografado que me faz aparecer dentro de outra rede. Site-to-site liga redes, acesso remoto liga o meu notebook.
+
+Pegadinha: a VPN cifra só até o servidor da VPN, não até o site, e não me deixa anônimo.
+
+Segurança: resposta com dado do usuário sem `Cache-Control: no-store` pode ficar no cache e ir pra outra pessoa. E atrás do proxy reverso o `X-Forwarded-For` pode ser forjado, então no ASP.NET só confiar nos proxies conhecidos.
+
 ## As 7 camadas do OSI
 
 | # | Camada | O que faz | Protocolo/exemplo |
